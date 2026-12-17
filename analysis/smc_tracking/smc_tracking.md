@@ -1,6 +1,6 @@
 # SMC Tracking Analysis Utilities
 
-This folder contains lightweight Python helpers used to post-process LAMMPS
+This folder contains Python helpers that post-process LAMMPS
 trajectories produced by the SMC/bridging simulations. Two modules are
 provided:
 
@@ -12,9 +12,9 @@ provided:
 	atom index to simplify comparisons between frames.
 
 2. ``contact_dens.py``
-	Tool for measuring intra- and inter-polymer SMC contact counts. Users can provide the trajectory path, the output directory, bead
+	Tool for measuring intra- and inter-polymer SMC contact counts. Inputs are the trajectory path, the output directory, the bead
 	types to include, and frame slicing options.
 
 3. ``environment.yml``
-   Contains all the necessary libraries for running the scripts.
+   Lists the libraries needed to run the scripts.
 

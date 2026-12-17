@@ -1,10 +1,10 @@
 # Test Files
 
-This directory contains two sample scripts used to run PPA analysis on simulation of large-scale solutions of polymers.
+This directory contains two sample scripts that run PPA on simulations of large-scale polymer solutions.
 
 ## Algorithm Overview
 
-Primitive Path Analysis (PPA) follows the protocol popularized by Everaers et al. to reveal the entanglement network:
+Primitive Path Analysis (PPA) follows the protocol of Everaers et al. to extract the entanglement network:
 
 1. **Freeze chain termini** – anchor beads are immobilized to lock chain length.
 2. **Remove intrachain excluded-volume forces** – only bonds and angular constraints remain so chains can collapse onto their primitive paths.
@@ -13,18 +13,18 @@ Primitive Path Analysis (PPA) follows the protocol popularized by Everaers et al
 
 ### Script: `run.digest.ppa.lam`
 
-Designed for bulk systems containing many polymers. Key steps:
+For bulk systems with many polymers. Steps:
 
 - **Group definition** – terminal bead indices are selected for every polymer (e.g., every 1000th bead in a long chain) and assigned to `startbead` / `endbead`.
 - **Freezing termini** – the `fix setforce` command (named `ppafix`) nulls forces on terminal beads, immobilizing them in space.
 
 ### Script: `run.digest.ppa.noloops.lam`
 
-Targeted to systems where loops (marked as type 2) must be removed before PPA. Recent refactor makes the file suitable for two 10-bead polymers used in validation tests.
+For systems where loops (atom type 2) must be removed before PPA. After a recent refactor the file is set up for the two 10-bead polymers used in validation tests.
 
 - **Automated indexing** – variables compute bead indices for each polymer so the input remains valid when chain length or polymer count changes.
 - **Loop removal** – `delete_atoms group loops bond yes` removes type-2 atoms and associated bonds, leaving only backbone beads.
-- **Termini locking** – the first and last bead of each 10-bead polymer are grouped and immobilized using `fix setforce`, mirroring the behaviour of the larger production script.
+- **Termini locking** – the first and last bead of each 10-bead polymer are grouped and immobilized with `fix setforce`, as in the larger production script.
 
 ## Practical Notes
 

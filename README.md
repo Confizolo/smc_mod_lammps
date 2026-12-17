@@ -1,9 +1,9 @@
-# SMC Fix for LAMMPS: Loop Extrusion and Protein Bridging in LAMMPS
+# SMC Fix for LAMMPS: Loop Extrusion and Protein Bridging
 
 ## Introduction 
-This repository contains code for implementing Loop Extruding Factor (LEF/SMC) proteins with optional bridging activity in LAMMPS (Large-scale Atomic/Molecular Massively Parallel Simulator). The code models the dynamics of SMC complexes on DNA polymers, including loop extrusion, loading/unloading kinetics, and inter-polymer bridging through patch interactions.
+This repository implements Loop Extruding Factor (LEF/SMC) proteins with optional bridging activity in LAMMPS (Large-scale Atomic/Molecular Massively Parallel Simulator). The code models the dynamics of SMC complexes on DNA polymers, including loop extrusion, loading/unloading kinetics, and inter-polymer bridging through patch interactions.
 
-The detailed physical implementation and validation is described in [1](https://doi.org/10.1103/PhysRevResearch.6.033160) and [2](https://arxiv.org/abs/2506.04060). Development started in 11/22 and currently supports LAMMPS (29 Aug 2024 - Update 1).
+The physical implementation and its validation are described in [1](https://doi.org/10.1103/PhysRevResearch.6.033160) and [2](https://arxiv.org/abs/2506.04060). Development started in 11/22 and currently supports LAMMPS (29 Aug 2024 - Update 1).
 
 ## Loop Extrusion Algorithm
 
@@ -121,7 +121,7 @@ hinge_tag, hinge_type_pre, anchor_tag, anchor_type_post,
 hinge_tag, hinge_type_post, err1, err2, err3, err4, err5, distance, tangent
 ```
 
-Allows post-processing analysis of:
+The log can be used to analyze:
 - Movement success/failure reasons
 - Type state transitions
 - Distance and angle metrics
@@ -129,17 +129,17 @@ Allows post-processing analysis of:
 
 ### SMC Bridging
 
-The fix supports the implementation of protein bridging upon loop extrusion by either:
+Protein bridging during loop extrusion can be implemented in two ways:
 
-1. Introduction of "sticky patches" upon beads belonging to DNA molecules:
-   - Fix SMC support this option through the parameter *npatches*, allowing correct calculation of SMC movements while the bridging interaction is implemented in LAMMPS
-2. Introduction of transient bonds between SMC beads or SMC and DNA beads:
-    - Fix SMC supports this option through *fix_bond_creat_bridg* module that consists in a tweaked version of *fix_bond_create* only allowing bond creation if the selected bead is not a 1-1, 1-2 or 1-3 neighbour to avoid error in the simulation.
+1. Sticky patches on the beads of DNA molecules:
+   - Fix SMC supports this through the parameter *npatches*, so SMC movements are calculated correctly while the bridging interaction is implemented in LAMMPS
+2. Transient bonds between SMC beads, or between SMC and DNA beads:
+    - Fix SMC supports this through the *fix_bond_creat_bridg* module, a modified version of *fix_bond_create* that only creates a bond if the selected bead is not a 1-1, 1-2 or 1-3 neighbour, to avoid errors in the simulation.
 
 
 # How to run Fix SMC
 
-The fix implements loop extrusion dynamics as described in the algorithms above. Add the following command to a LAMMPS input script:
+To run the loop extrusion algorithm described above, add the following command to a LAMMPS input script:
 
 ```
 fix <fixname> <group> smc <nevery> <seed> <prob> <lpol> <poltype> <maxadir> <maxhdir> <smcnum> <smctype> <smcbtype> <smcbitype> <cutoff> <tancoff> <initmode> <kon> <koff> [debug] [fixFname] [blockbeads]
@@ -252,7 +252,7 @@ fix extrude all smc 50 54321 0.2 50 ring 1 0 5 3 2 1 1.3 0.4 distributed 0.05 0.
 
 # How to run Fix SMC Dump
 
-An additional fix (`fix_dumpsmc`) was developed to periodically dump SMC endpoint positions to a file. This is useful for trajectory analysis and visualization. Use:
+A second fix, `fix_dumpsmc`, periodically dumps SMC endpoint positions to a file for trajectory analysis and visualization:
 
 ```
 fix <dumpname> <group> dumpsmc <nevery> <nsmc> <filename> <smc_fixname>
@@ -339,4 +339,4 @@ For issues, questions, or contributions:
 - See function documentation in src/ files for detailed step-by-step explanations
 
 ## AI Usage Acknowledgement
-Portions of the code refactoring and documentation in this repository were assisted by Claude Opus 4.5, published by Anthropic. Specifically, this tool was used to assist with generating docstrings and refactoring code. All AI-generated suggestions were independently reviewed, tested, and modified by the author. The author assumes full responsibility for the logic, functionality, and accuracy of the code.
+Claude Opus 4.5 (Anthropic) assisted with parts of the code refactoring and documentation in this repository, specifically with generating docstrings and refactoring code. All AI-generated suggestions were independently reviewed, tested, and modified by the author. The author assumes full responsibility for the logic, functionality, and accuracy of the code.
